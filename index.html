@@ -20,58 +20,79 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
 
+    :root {
+      --oro: #d6b35a;
+      --oro-claro: #f0d98a;
+      --azul: #4b9cff;
+      --rojo: #dc4c5b;
+      --texto: #e8e3d8;
+      --fondo: #050608;
+      --panel: rgba(12, 13, 17, 0.88);
+    }
+
     * {
-      margin: 0; 
+      margin: 0;
       padding: 0;
       box-sizing: border-box;
       font-family: 'Poppins', sans-serif;
     }
 
-    body { /* css encargado de */
-      background: radial-gradient(circle at center, #220000, #0a0000 70%);
-      color: #ffbfbf;
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(ellipse at top, #17140d 0%, var(--fondo) 58%);
+      color: var(--texto);
       overflow-x: hidden;
     }
 
     .glow-red {
-      text-shadow: 0 0 8px #ff4040, 0 0 14px #d10000;
+      color: var(--oro-claro);
+      text-shadow: 0 0 8px rgba(214, 179, 90, 0.45), 0 0 18px rgba(214, 179, 90, 0.2);
     }
 
     header {
-      background: rgba(20, 0, 0, 0.6);
-      backdrop-filter: blur(8px);
-      padding: 1.3rem 2rem;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      padding: 1.2rem 2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       position: sticky;
       top: 0;
       z-index: 1000;
-      border-bottom: 1px solid rgba(255, 80, 80, 0.4);
-      box-shadow: 0 0 20px rgba(255, 0, 0, 0.25);
+      border-bottom: 1px solid rgba(214, 179, 90, 0.65);
+      box-shadow: 0 4px 22px rgba(214, 179, 90, 0.1);
     }
 
     header h1 {
-      font-size: 1.7rem;
-      color: #ff4040;
+      font-size: 1.55rem;
+      color: var(--oro-claro);
       letter-spacing: 1px;
       animation: glowPulse 3s infinite alternate;
     }
 
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.5rem 1.2rem;
+    }
+
     nav a {
-      color: #ffbfbf;
+      color: var(--texto);
       text-decoration: none;
-      margin-left: 1.5rem;
       font-weight: 600;
-      transition: 0.35s ease;
-      padding-bottom: 2px;
+      transition: 0.3s ease;
+      padding-bottom: 3px;
       border-bottom: 2px solid transparent;
     }
 
     nav a:hover {
-      color: #ff4040;
-      border-bottom: 2px solid #ff4040;
-      text-shadow: 0 0 8px #ff4040;
+      color: var(--azul);
+      border-bottom-color: var(--azul);
+      text-shadow: 0 0 10px rgba(75, 156, 255, 0.55);
       transform: translateY(-2px);
     }
 
@@ -82,6 +103,7 @@
       opacity: 0;
       transform: translateY(40px);
       transition: 1s ease;
+      scroll-margin-top: 90px;
     }
 
     section.visible {
@@ -90,11 +112,20 @@
     }
 
     h2 {
-      color: #ff4040;
+      color: var(--oro-claro);
       margin-bottom: 1rem;
       font-size: 2rem;
-      text-shadow: 0 0 10px #bf0000;
+      text-shadow: 0 0 12px rgba(214, 179, 90, 0.28);
       letter-spacing: 1px;
+    }
+
+    h2::after {
+      content: '';
+      display: block;
+      width: 56px;
+      height: 2px;
+      margin-top: 0.55rem;
+      background: linear-gradient(90deg, var(--oro), transparent);
     }
 
     .hero {
@@ -107,89 +138,94 @@
       height: 170px;
       border-radius: 50%;
       object-fit: cover;
-      border: 4px solid #ff4040;
-      box-shadow: 0 0 30px rgba(255, 30, 30, 0.5);
+      border: 4px solid var(--oro);
+      box-shadow: 0 0 28px rgba(214, 179, 90, 0.32);
       transition: transform .6s ease, box-shadow .6s ease;
     }
 
     .hero img:hover {
-      transform: scale(1.17) rotate(4deg);
-      box-shadow: 0 0 40px rgba(255, 60, 60, 0.9);
+      transform: scale(1.12) rotate(3deg);
+      box-shadow: 0 0 38px rgba(75, 156, 255, 0.42);
     }
 
     .hero p {
-      color: #ffbfbf;
-      font-size: 1.2rem;
+      color: var(--azul);
+      font-size: 1.1rem;
     }
 
     .btn {
       display: inline-block;
       margin-top: 1.5rem;
       padding: 0.8rem 1.6rem;
-      background: linear-gradient(90deg, #ff3030, #a00000);
-      color: white;
+      background: linear-gradient(110deg, #a77a25, var(--oro-claro));
+      color: #11100b;
+      border: 1px solid var(--oro-claro);
       border-radius: 10px;
       text-decoration: none;
       font-weight: bold;
-      box-shadow: 0 0 14px rgba(255, 50, 50, 0.6);
-      transition: .4s ease;
+      box-shadow: 0 0 16px rgba(214, 179, 90, 0.3);
+      transition: .35s ease;
     }
 
     .btn:hover {
-      transform: rotate(-3deg) scale(1.07);
-      box-shadow: 0 0 25px rgba(255, 60, 60, 1);
+      transform: translateY(-3px);
+      box-shadow: 0 0 24px rgba(214, 179, 90, 0.5);
     }
 
     .lista {
       list-style: none;
       margin-top: 1.5rem;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 1.2rem;
     }
 
     .lista li {
-      background: rgba(30, 0, 0, 0.6);
-      border: 1px solid rgba(255, 50, 50, 0.25);
+      background: linear-gradient(145deg, rgba(18, 19, 23, 0.96), rgba(8, 9, 12, 0.96));
+      border: 1px solid rgba(214, 179, 90, 0.42);
       padding: 1.2rem;
       border-radius: 14px;
-      color: #ffbfbf;
+      color: var(--texto);
       text-align: center;
-      box-shadow: 0 0 18px rgba(0,0,0,0.6);
-      transition: 0.35s ease;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+      transition: 0.3s ease;
     }
 
     .lista li:hover {
-      transform: translateY(-7px) scale(1.04);
-      box-shadow: 0 0 25px rgba(255, 60, 60, 0.8);
-      border-color: rgba(255, 100, 100, 0.6);
+      transform: translateY(-5px);
+      box-shadow: 0 0 22px rgba(214, 179, 90, 0.18);
+      border-color: var(--oro-claro);
     }
 
     .lista a {
-      color: #ffbfbf;
+      color: var(--oro-claro);
       font-weight: bold;
       text-decoration: none;
       transition: 0.3s ease;
     }
 
     .lista a:hover {
-      color: #ff4040;
-      text-shadow: 0 0 10px #ff4040;
+      color: var(--rojo);
+      text-shadow: 0 0 10px rgba(220, 76, 91, 0.5);
+    }
+
+    #proyectos-publicos .lista:empty {
+      display: none;
     }
 
     footer {
       text-align: center;
       padding: 2rem;
-      background: rgba(20, 0, 0, 0.6);
-      color: #ffbfbf;
+      background: var(--panel);
+      color: var(--texto);
       margin-top: 3rem;
-      border-top: 1px solid rgba(255, 40, 40, 0.4);
-      box-shadow: 0 -5px 18px rgba(255, 20, 20, 0.25);
+      border-top: 1px solid rgba(214, 179, 90, 0.55);
+      box-shadow: 0 -5px 20px rgba(214, 179, 90, 0.08);
     }
 
     @keyframes glowPulse {
-      0% { text-shadow: 0 0 4px #ff4040; }
-      100% { text-shadow: 0 0 12px #ff0000; }
+      0% { text-shadow: 0 0 5px rgba(214, 179, 90, 0.35); }
+      100% { text-shadow: 0 0 14px rgba(240, 217, 138, 0.75); }
     }
 
     @keyframes flameFloat {
@@ -202,6 +238,31 @@
       animation: flameFloat 4s infinite ease-in-out;
     }
 
+    @media (max-width: 700px) {
+      header {
+        flex-direction: column;
+        gap: 0.9rem;
+        padding: 1rem;
+      }
+
+      header h1 {
+        text-align: center;
+        font-size: 1.3rem;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 0.45rem 0.9rem;
+      }
+
+      nav a {
+        font-size: 0.9rem;
+      }
+
+      section {
+        padding: 4rem 1.25rem;
+      }
+    }
   </style>
 </head>
 
@@ -213,6 +274,7 @@
       <a href="#gustos">Mis gustos</a>
       <a href="#contacto">Contacto</a>
       <a href="#red">Red</a>
+      <a href="#proyectos-publicos">Proyectos</a>
     </nav>
   </header>
 
@@ -264,6 +326,14 @@
     <h2>Red de contactos</h2>
     <ul class="lista">
       <!--<li><a href="https://linkedin.com/in/ecuadrosv" target="_blank">👨‍🏫 Prof. E. Cuadros</a></li>-->
+    </ul>
+  </section>
+
+  <section id="proyectos-publicos">
+    <h2>Mis proyectos públicos</h2>
+    <p>Aquí compartiré los proyectos que decida hacer públicos.</p>
+    <ul class="lista">
+      <!-- Agrega cada proyecto como un elemento <li> con su enlace. -->
     </ul>
   </section>
 
